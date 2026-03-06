@@ -26,13 +26,13 @@ The final system included:
 
 ```mermaid
 flowchart LR
-	Internet[Internet] --> NAT[Backbone Router\nNAT + OSPF]
+	Internet[Internet] --> NAT[Backbone Router<br/>NAT + OSPF]
 	NAT --> MKT[Marketing Department]
 	NAT --> IT[IT Department]
 	NAT --> DB[Database Department]
 	NAT --> COL[Collaboration Department]
 
-	IT --> MON[Monitoring Server\nPrometheus + Grafana + Node Exporter]
+	IT --> MON[Monitoring Server<br/>Prometheus + Grafana + Node Exporter]
 	IT --> FW[Firewall Policy]
 	FW --> MON
 ```
