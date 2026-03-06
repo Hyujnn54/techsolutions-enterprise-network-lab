@@ -2,7 +2,7 @@
 
 Enterprise infrastructure project built in GNS3 for a fictional company, TechSolutions SARL. The environment simulates a multi-department network with segmented LANs, a routed backbone, centralized Internet access, and an IT-operated monitoring platform.
 
-## Project Summary
+## Overview
 
 This was a 5-person university team project. Each member handled a major part of the infrastructure. I was responsible for the IT department and also contributed to the broader networking side of the platform.
 
@@ -14,6 +14,28 @@ The final system included:
 - Linux-based service deployment in GNS3
 - Monitoring with Prometheus, Grafana, and Node Exporter
 - Firewall restrictions limiting dashboard access to the IT department
+
+## Key Outcomes
+
+- Built a segmented multi-department enterprise lab in GNS3
+- Contributed to subnetting, routing, and backbone integration
+- Deployed a Linux-based monitoring stack for infrastructure visibility
+- Restricted access to operational dashboards through firewall policy
+
+## Architecture Diagram
+
+```mermaid
+flowchart LR
+	Internet[Internet] --> NAT[Backbone Router\nNAT + OSPF]
+	NAT --> MKT[Marketing Department]
+	NAT --> IT[IT Department]
+	NAT --> DB[Database Department]
+	NAT --> COL[Collaboration Department]
+
+	IT --> MON[Monitoring Server\nPrometheus + Grafana + Node Exporter]
+	IT --> FW[Firewall Policy]
+	FW --> MON
+```
 
 ## My Contribution
 
@@ -36,6 +58,7 @@ I contributed to both the networking and monitoring parts of the project.
 - OSPF for route propagation and convergence
 - NAT for outbound Internet access
 - Static addressing for critical servers
+- Department-level segmentation to isolate services and clients
 
 ### Services and Operations
 
@@ -52,13 +75,13 @@ I contributed to both the networking and monitoring parts of the project.
 - Firewall policies protecting Prometheus and Grafana
 - Access to monitoring dashboards limited to the IT department
 
+## Documentation
+
+- Full report: [systeme-et-reseau-report.pdf](systeme-et-reseau-report.pdf)
+
 ## Technologies Used
 
 GNS3, Linux, OSPF, DHCP, DNS, NAT, Prometheus, Grafana, Node Exporter, firewall configuration
-
-## Documentation
-
-- Project report: [systeme-et-reseau-report.pdf](systeme-et-reseau-report.pdf)
 
 ## Screenshots
 
@@ -85,3 +108,10 @@ GNS3, Linux, OSPF, DHCP, DNS, NAT, Prometheus, Grafana, Node Exporter, firewall 
 ### Firewall and Access Control
 
 ![IT department firewall](it-department-firewall.png)
+
+## What This Project Demonstrates
+
+- Network design and segmentation in a realistic enterprise-style environment
+- Practical routing, Internet access control, and service exposure decisions
+- Linux administration and monitoring stack deployment
+- Coordination inside a team project while owning a full department-level scope
